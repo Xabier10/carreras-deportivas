@@ -438,15 +438,30 @@ function pintarResumen() {
     </table></div>`;
 }
 
+let tabActual = 'lista';
+
+function subirScroll() {
+  const main = $('#contenido');
+  if (!main) return;
+  main.scrollTop = 0;
+  requestAnimationFrame(() => {
+    if (main.scrollTop !== 0) main.scrollTop = 0;
+  });
+}
+
 function mostrar(tab) {
+  const cambia = tab !== tabActual;
   for (const name of ['lista', 'anadir', 'resumen', 'datos']) {
     $(`#panel-${name}`).hidden = name !== tab;
     const btn = $(`#tab-${name}`);
     btn.setAttribute('aria-selected', name === tab ? 'true' : 'false');
   }
+  tabActual = tab;
   if (tab === 'lista') pintarLista();
   if (tab === 'resumen') pintarResumen();
   if (tab === 'anadir') actualizarDatalist();
+  // A new tab starts at the top. Saving an edit stays on Carreras and keeps the list offset.
+  if (cambia) subirScroll();
 }
 
 function clasificarImportadas(parsed) {
@@ -834,7 +849,13 @@ function enganchar() {
   document.addEventListener('focusin', (ev) => {
     const t = ev.target;
     if (!(t instanceof HTMLElement) || !t.matches('input, textarea, select')) return;
-    setTimeout(() => t.scrollIntoView({ block: 'center' }), 80);
+    const main = $('#contenido');
+    const enDialogo = Boolean(t.closest('dialog'));
+    const antes = main ? main.scrollTop : 0;
+    setTimeout(() => {
+      t.scrollIntoView({ block: enDialogo ? 'nearest' : 'center' });
+      if (enDialogo && main) main.scrollTop = antes;
+    }, 80);
   });
   window.addEventListener('carreras-db-blocked', () => {
     toast('Cierra otras pestañas de Carreras para poder guardar');

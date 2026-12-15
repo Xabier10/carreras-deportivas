@@ -69,6 +69,17 @@ test('manifest, iconos, html y service worker', () => {
   const css = read('css/app.css');
   assert.match(css, /prefers-color-scheme:\s*dark/);
   assert.match(css, /safe-area-inset/);
+  assert.equal(version[1], 'carreras-v2');
+});
+
+test('el scroll de las pestañas vuelve arriba y la etiqueta de tipo no se estira', () => {
+  const css = read('css/app.css');
+  assert.match(css, /\.chip\s*\{[^}]*align-self:\s*flex-start/);
+  assert.match(css, /\.chip\s*\{[^}]*white-space:\s*nowrap/);
+  assert.match(css, /overflow-anchor:\s*none/);
+  const app = read('js/app.js');
+  assert.match(app, /scrollTop = 0/);
+  assert.match(app, /if \(cambia\) subirScroll\(\)/);
 });
 
 test('la app no carga URLs http(s)', () => {
