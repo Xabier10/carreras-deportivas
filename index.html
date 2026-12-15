@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Carreras">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' blob:; img-src 'self' data:; style-src 'self' 'unsafe-inline'">
+<title>Carreras</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="app">
+  <header class="topbar">
+    <p class="marca">
+      <svg viewBox="0 0 32 32" aria-hidden="true" class="logo">
+        <rect width="32" height="32" rx="8" fill="currentColor"/>
+        <path class="marca-linea" d="M8 6 v20 M8 8 h10 l-3 4 3 4 H8" fill="none" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="22" cy="11" r="2.2" class="marca-run"/>
+        <path class="marca-run" d="M20 15 l-2 6 6 5 M18 21 l-4 6" fill="none" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span>Carreras</span>
+    </p>
+    <p class="cuenta" id="cuenta">Sin pruebas</p>
+  </header>
+  <main id="contenido">
+    <section id="panel-lista" class="panel" role="tabpanel" aria-labelledby="tab-lista">
+      <div class="buscar">
+        <label class="sr-only" for="q">Buscar</label>
+        <input id="q" type="search" placeholder="Nombre, lugar, tipo o año" autocomplete="off" enterkeyhint="search">
+        <button type="button" id="limpiar-q" class="btn icono" hidden aria-label="Borrar búsqueda">×</button>
+      </div>
+      <div id="lista"></div>
+    </section>
+
+    <section id="panel-anadir" class="panel" role="tabpanel" aria-labelledby="tab-anadir" hidden>
+      <h2 class="titulo-panel">Añadir</h2>
+      <form id="form-anadir" class="form" novalidate>
+        <div class="campo">
+          <label for="a-fecha">Fecha</label>
+          <input id="a-fecha" data-f="fecha" type="date" required>
+        </div>
+        <div class="campo">
+          <label for="a-nombre">Nombre</label>
+          <input id="a-nombre" data-f="nombre" type="text" list="nombres" required maxlength="160" autocomplete="off">
+        </div>
+        <div class="campo">
+          <div class="etiqueta">
+            <label for="a-ubicacion">Ubicación</label>
+            <span class="badge" data-badge="ubicacion">Auto</span>
+          </div>
+          <input id="a-ubicacion" data-f="ubicacion" type="text" maxlength="80" autocomplete="off">
+        </div>
+        <div class="campo">
+          <div class="etiqueta">
+            <label for="a-tipo">Tipo</label>
+            <span class="badge" data-badge="tipo">Auto</span>
+          </div>
+          <select id="a-tipo" data-f="tipo" required></select>
+        </div>
+        <div class="campo" data-campo="distancia">
+          <div class="etiqueta">
+            <label for="a-distancia">Distancia</label>
+            <span class="badge" data-badge="distancia">Auto</span>
+          </div>
+          <select id="a-distancia" data-f="distancia"></select>
+        </div>
+        <div class="campo">
+          <label for="a-tiempo">Tiempo</label>
+          <input id="a-tiempo" data-f="tiempo" type="text" inputmode="text" maxlength="40" placeholder="1h09min, 31:07, 1:09:30, DNF" autocomplete="off">
+        </div>
+        <div class="campo">
+          <label for="a-posicion">Posición</label>
+          <input id="a-posicion" data-f="posicion" type="text" maxlength="40" placeholder="14 o 14º/3º" autocomplete="off">
+        </div>
+        <div class="campo">
+          <label for="a-notas">Notas</label>
+          <input id="a-notas" data-f="notas" type="text" maxlength="200" autocomplete="off">
+        </div>
+        <button type="button" class="btn primario" data-accion="guardar">Guardar</button>
+      </form>
+    </section>
+
+    <section id="panel-resumen" class="panel" role="tabpanel" aria-labelledby="tab-resumen" hidden>
+      <h2 class="titulo-panel">Resumen</h2>
+      <div id="resumen"></div>
+    </section>
+
+    <section id="panel-datos" class="panel" role="tabpanel" aria-labelledby="tab-datos" hidden>
+      <h2 class="titulo-panel">Datos</h2>
+      <section class="bloque">
+        <h3>Importar de Notas</h3>
+        <p class="ayuda">Pega el texto tal como está en Notas, o elige un archivo de texto. Todo se analiza en el teléfono. La app no envía nada a ningún sitio.</p>
+        <label class="sr-only" for="pegado">Pega aquí el texto de Notas</label>
+        <textarea id="pegado" placeholder="Pega aquí el texto de Notas"></textarea>
+        <div class="fila-botones">
+          <label class="btn" for="fichero">Elegir archivo .txt</label>
+          <input id="fichero" class="sr-only" type="file" accept=".txt,text/plain">
+          <button type="button" class="btn primario" id="analizar">Analizar</button>
+        </div>
+        <div id="preview" class="preview" hidden></div>
+        <fieldset id="modo-import" class="modos" hidden>
+          <legend>Cómo guardar</legend>
+          <label class="radio"><input type="radio" name="modo" value="fusionar" checked> Fusionar <span class="ayuda-inline">omite duplicados</span></label>
+          <label class="radio"><input type="radio" name="modo" value="reemplazar"> Reemplazar todo</label>
+          <button type="button" class="btn primario" id="guardar-import">Guardar</button>
+        </fieldset>
+      </section>
+
+      <section class="bloque">
+        <h3>Exportar</h3>
+        <p class="ayuda">El texto de Notas es tu fuente de verdad.</p>
+        <div class="fila-botones">
+          <button type="button" class="btn" id="copiar">Copiar en formato Notas</button>
+          <button type="button" class="btn" id="compartir">Compartir</button>
+        </div>
+      </section>
+
+      <section class="bloque">
+        <h3>Copia de seguridad</h3>
+        <p class="aviso-copia">Haz una copia de seguridad de vez en cuando.</p>
+        <div class="fila-botones">
+          <button type="button" class="btn" id="descargar">Descargar copia (.json)</button>
+          <button type="button" class="btn" id="compartir-copia">Compartir copia</button>
+        </div>
+        <div class="fila-botones">
+          <label class="btn" for="restaurar">Restaurar copia</label>
+          <input id="restaurar" class="sr-only" type="file" accept=".json,application/json">
+        </div>
+        <div id="restore-box" class="preview" hidden></div>
+      </section>
+
+      <section class="bloque">
+        <h3>Este dispositivo</h3>
+        <p>Versión: <span id="version">carreras-v1</span></p>
+        <p class="ayuda" id="persistencia">Se pedirá almacenamiento persistente para que el sistema no borre los datos.</p>
+        <button type="button" class="btn peligro" id="borrar-todo">Borrar todos los datos</button>
+      </section>
+    </section>
+  </main>
+  <nav class="tabs" role="tablist" aria-label="Secciones">
+    <button type="button" id="tab-lista" data-tab="lista" role="tab" aria-selected="true" aria-controls="panel-lista">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      Carreras
+    </button>
+    <button type="button" id="tab-anadir" data-tab="anadir" role="tab" aria-selected="false" aria-controls="panel-anadir">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      Añadir
+    </button>
+    <button type="button" id="tab-resumen" data-tab="resumen" role="tab" aria-selected="false" aria-controls="panel-resumen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      Resumen
+    </button>
+    <button type="button" id="tab-datos" data-tab="datos" role="tab" aria-selected="false" aria-controls="panel-datos">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 21h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Datos
+    </button>
+  </nav>
+</div>
+<datalist id="nombres"></datalist>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="sheet">
+  <div class="sheet-bar">
+    <h2 id="sheet-titulo">Editar</h2>
+    <button type="button" class="btn icono" id="sheet-cerrar" aria-label="Cerrar">×</button>
+  </div>
+  <div id="sheet-cuerpo"></div>
+</dialog>
+<dialog id="confirm">
+  <p id="confirm-msg"></p>
+  <div class="fila-botones">
+    <button type="button" class="btn" id="confirm-no">Cancelar</button>
+    <button type="button" class="btn primario" id="confirm-si">Confirmar</button>
+  </div>
+</dialog>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
