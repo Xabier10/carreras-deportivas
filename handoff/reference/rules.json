@@ -1,0 +1,210 @@
+{
+ "version": 1,
+ "nota": "Reglas genéricas por palabras clave. Se aplican sobre el nombre en minúsculas y sin acentos. La primera regla que coincide gana.",
+ "tipos": [
+  "Triatlón",
+  "Duatlón",
+  "Acuatlón",
+  "Carrera a pie",
+  "Cross",
+  "Ciclismo",
+  "Natación",
+  "Otros"
+ ],
+ "distancias_tri": [
+  "Supersprint",
+  "Sprint",
+  "Olímpico",
+  "Half",
+  "Ironman",
+  "LD"
+ ],
+ "distancias_du": [
+  "Supersprint",
+  "Sprint",
+  "Olímpico",
+  "Half"
+ ],
+ "tipo": [
+  {
+   "id": "acuatlon",
+   "patron": "\\b(acuatlon|aquathlon|aquatlon)\\b",
+   "tipo": "Acuatlón"
+  },
+  {
+   "id": "duatlon",
+   "patron": "\\b(duatlon|duathlon|du|ducross|powerman|ecodumad)\\b|\\bdu\\.",
+   "tipo": "Duatlón"
+  },
+  {
+   "id": "natacion",
+   "patron": "\\b(open water|travesia|swim|natacion)\\b",
+   "tipo": "Natación"
+  },
+  {
+   "id": "triatlon",
+   "patron": "triatl|triathl|\\btri\\b|\\btri[0-9]+|\\w+tri\\b|\\bminitri|ironman|\\bim\\b|70\\.3|challenge|infinitri|\\bhalf (almassora|sevilla|gandia)|^half\\b|\\bt100\\b|extreme man|eliminatorio|supersprint|\\bsprint\\b|olimpico|\\bstandard\\b|\\bxs\\b|\\bican\\b",
+   "tipo": "Triatlón"
+  },
+  {
+   "id": "ciclismo",
+   "patron": "\\b(btt|clasica|klasika|cronoescalada|cykle|tt|ttt|enkeltstart|enkelstart|road|220 ?km)\\b",
+   "tipo": "Ciclismo"
+  },
+  {
+   "id": "cross",
+   "patron": "\\b(cross|krosa|cx|xc|krosak)\\b",
+   "tipo": "Cross"
+  },
+  {
+   "id": "pie",
+   "patron": "parkrun|\\b[0-9]+ ?k(m)?\\b|\\bmilla|\\blegua|marat|halvmarathon|city half|1/2|san silvestre|lob\\b|lobet|lop\\b|løb|løbet|lasterketa|carrera|korona|\\bmiliak|santurce-bilbao|arenas-bilbao|sei izar|murallas|piculacha|royal run|\\b5000\\b|marcha|hermes open|\\bkm\\b|testlob|ringvej",
+   "tipo": "Carrera a pie"
+  },
+  {
+   "id": "triatlon_generico",
+   "patron": "autonomico|\\bclubes\\b|copa del rey|relevo|\\b1/4|\\bld\\b|\\bdm\\b|\\bss\\b|\\bmd\\b",
+   "tipo": "Triatlón"
+  }
+ ],
+ "distancia": [
+  {
+   "id": "relevo",
+   "patron": "\\brel\\b|\\brel\\.|relevo",
+   "dist": "Supersprint",
+   "solo": [
+    "Duatlón"
+   ]
+  },
+  {
+   "id": "ld",
+   "patron": "\\bld\\b|long distance",
+   "dist": "LD"
+  },
+  {
+   "id": "ss",
+   "patron": "supersprint|super sprint|\\bss\\b|\\bxs\\b|\\bsupers?\\b",
+   "dist": "Supersprint"
+  },
+  {
+   "id": "half703",
+   "patron": "70\\.3|\\bhalf\\b|\\bmd\\b|medio|infinitri",
+   "dist": "Half"
+  },
+  {
+   "id": "cuarto",
+   "patron": "1/4|jernmand",
+   "dist": "Olímpico"
+  },
+  {
+   "id": "octavo",
+   "patron": "1/8",
+   "dist": "Sprint"
+  },
+  {
+   "id": "sprint",
+   "patron": "sprint",
+   "dist": "Sprint"
+  },
+  {
+   "id": "olimpico",
+   "patron": "olimpico|standard|\\bol\\b\\.?|\\bm\\b",
+   "dist": "Olímpico"
+  },
+  {
+   "id": "im",
+   "patron": "ironman|\\bim\\b",
+   "dist": "Ironman"
+  }
+ ],
+ "distancia_por_tiempo": {
+  "Triatlón": [
+   [
+    2400,
+    "Supersprint"
+   ],
+   [
+    6000,
+    "Sprint"
+   ],
+   [
+    10800,
+    "Olímpico"
+   ],
+   [
+    25200,
+    "Half"
+   ],
+   [
+    999999,
+    "Ironman"
+   ]
+  ],
+  "Duatlón": [
+   [
+    2400,
+    "Supersprint"
+   ],
+   [
+    5100,
+    "Sprint"
+   ],
+   [
+    9600,
+    "Olímpico"
+   ],
+   [
+    999999,
+    "Half"
+   ]
+  ]
+ },
+ "distancia_sin_tiempo": {
+  "Triatlón": "Sprint",
+  "Duatlón": "Sprint"
+ },
+ "multiplicador": {
+  "patron": "\\bx([2-9])\\s*$",
+  "nota": "Un sufijo x2, x3 al final del nombre cuenta como varias pruebas en los contadores de triatlón/duatlón."
+ },
+ "eventos_conocidos": {
+  "nota": "Nombres de eventos concretos (públicos) que no llevan ninguna palabra clave. Se evalúan antes que las reglas de tipo. Editable.",
+  "reglas": [
+   {
+    "id": "ev_alssundman",
+    "patron": "alssundman",
+    "tipo": "Triatlón"
+   },
+   {
+    "id": "ev_hvalpsund",
+    "patron": "flugten til hvalpsund",
+    "tipo": "Triatlón"
+   },
+   {
+    "id": "ev_bansander",
+    "patron": "bansander",
+    "tipo": "Triatlón"
+   },
+   {
+    "id": "ev_jernmand",
+    "patron": "jernmand",
+    "tipo": "Triatlón"
+   },
+   {
+    "id": "ev_kalkgrav",
+    "patron": "kalkgravs",
+    "tipo": "Triatlón"
+   },
+   {
+    "id": "ev_grejsdal",
+    "patron": "grejsdals",
+    "tipo": "Ciclismo"
+   },
+   {
+    "id": "ev_ciclo",
+    "patron": "pedales de hierro|cuatro cumbres",
+    "tipo": "Ciclismo"
+   }
+  ]
+ }
+}
