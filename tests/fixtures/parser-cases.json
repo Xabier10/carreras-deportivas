@@ -1,0 +1,418 @@
+[
+ {
+  "linea": "01/09  Sprint Villafalsa   1h09min",
+  "esperado": {
+   "dia": 1,
+   "mes": 9,
+   "nombre": "Sprint Villafalsa",
+   "tiempo": "1h09min",
+   "segundos": 4140,
+   "posicion": null,
+   "notas": null,
+   "estado": null,
+   "tipo": "Triatlón",
+   "distancia": "Sprint",
+   "repeticiones": 1
+  }
+ },
+ {
+  "linea": "05/10  5km Pueblonuevo  (5.3) 17:30  1º",
+  "esperado": {
+   "dia": 5,
+   "mes": 10,
+   "nombre": "5km Pueblonuevo",
+   "tiempo": "17:30",
+   "segundos": 1050,
+   "posicion": "1º",
+   "notas": "(5.3)",
+   "estado": null,
+   "tipo": "Carrera a pie",
+   "distancia": null,
+   "repeticiones": 1
+  }
+ },
+ {
+  "linea": "14/02  Duatlón Ficticia 59:36  14º/3º",
+  "esperado": {
+   "dia": 14,
+   "mes": 2,
+   "nombre": "Duatlón Ficticia",
+   "tiempo": "59:36",
+   "segundos": 3576,
+   "posicion": "14º/3º",
+   "notas": null,
+   "estado": null,
+   "tipo": "Duatlón",
+   "distancia": "Sprint",
+   "repeticiones": 1
+  }
+ },
+ {
+  "linea": "27/02  Challenge Ficticia  4h44min 93°/1°",
+  "esperado": {
+   "dia": 27,
+   "mes": 2,
+   "nombre": "Challenge Ficticia",
+   "tiempo": "4h44min",
+   "segundos": 17040,
+   "posicion": "93°/1°",
+   "notas": null,
+   "estado": null,
+   "tipo": "Triatlón",
+   "distancia": "Half",
+   "repeticiones": 1
+  }
+ },
+ {
+  "linea": "29/06  Olímpico Ficticia  2h17min (72/800)",
+  "esperado": {
+   "dia": 29,
+   "mes": 6,
+   "nombre": "Olímpico Ficticia",
+   "tiempo": "2h17min",
+   "segundos": 8220,
+   "posicion": "(72/800)",
+   "notas": null,
+   "estado": null,
+   "tipo": "Triatlón",
+   "distancia": "Olímpico",
+   "repeticiones": 1
+  }
+ },
+ {
+  "linea": "27/07  Olímpico Ficticia  2h17min 37/1060",
+  "esperado": {
+   "dia": 27,
+   "mes": 7,
+   "nombre": "Olímpico Ficticia",
+   "tiempo": "2h17min",
+   "segundos": 8220,
+   "posicion": "37/1060",
+   "notas": null,
+   "estado": null,
+   "tipo": "Triatlón",
+   "distancia": "Olímpico",
+   "repeticiones": 1
+  }
+ },
+ {
+  "linea": "21/03  Duatlón Ficticia  2h09m  5º/1",
+  "esperado": {
+   "dia": 21,
+   "mes": 3,
+   "nombre": "Duatlón Ficticia",
+   "tiempo": "2h09m",
+   "segundos": 7740,
+   "posicion": "5º/1",
+   "notas": null,
+   "estado": null,
+   "tipo": "Duatlón",
+   "distancia": "Olímpico",
+   "repeticiones": 1
+  }
+ },
+ {
+  "linea": "12/04  Duatlón Ficticia  1h02  8º/2",
+  "esperado": {
+   "dia": 12,
+   "mes": 4,
+   "nombre": "Duatlón Ficticia",
+   "tiempo": "1h02",
+   "segundos": 3720,
+   "posicion": "8º/2",
+   "notas": null,
+   "estado": null,
+   "tipo": "Duatlón",
+   "distancia": "Sprint",
+   "repeticiones": 1
+  }
+ },
+ {
+  "linea": "18/05  Triatlón Ficticia 72:36  4º",
+  "esperado": {
+   "dia": 18,
+   "mes": 5,
+   "nombre": "Triatlón Ficticia",
+   "tiempo": "72:36",
+   "segundos": 4356,
+   "posicion": "4º",
+   "notas": null,
+   "estado": null,
+   "tipo": "Triatlón",
+   "distancia": "Sprint",
+   "repeticiones": 1
+  }
+ },
+ {
+  "linea": "15/02  Cto. España Du MD  2h49. 52º",
+  "esperado": {
+   "dia": 15,
+   "mes": 2,
+   "nombre": "Cto. España Du MD",
+   "tiempo": "2h49.",
+   "segundos": 10140,
+   "posicion": "52º",
+   "notas": null,
+   "estado": null,
+   "tipo": "Duatlón",
+   "distancia": "Half",
+   "repeticiones": 1
+  }
+ },
+ {
+  "linea": "06/08  IM 70.3 Ficticia  4h15+5  /5",
+  "esperado": {
+   "dia": 6,
+   "mes": 8,
+   "nombre": "IM 70.3 Ficticia",
+   "tiempo": "4h15+5",
+   "segundos": 15300,
+   "posicion": "/5",
+   "notas": null,
+   "estado": null,
+   "tipo": "Triatlón",
+   "distancia": "Half",
+   "repeticiones": 1
+  }
+ },
+ {
+  "linea": "30/09  Cronoescalada Ficticia  2’01”  10º",
+  "esperado": {
+   "dia": 30,
+   "mes": 9,
+   "nombre": "Cronoescalada Ficticia",
+   "tiempo": "2’01”",
+   "segundos": 121,
+   "posicion": "10º",
+   "notas": null,
+   "estado": null,
+   "tipo": "Ciclismo",
+   "distancia": null,
+   "repeticiones": 1
+  }
+ },
+ {
+  "linea": "23/10  Triatlón Ficticia  DNF",
+  "esperado": {
+   "dia": 23,
+   "mes": 10,
+   "nombre": "Triatlón Ficticia",
+   "tiempo": "DNF",
+   "segundos": null,
+   "posicion": null,
+   "notas": null,
+   "estado": "DNF",
+   "tipo": "Triatlón",
+   "distancia": "Sprint",
+   "repeticiones": 1
+  }
+ },
+ {
+  "linea": "04/05  Pedales de Ficticia",
+  "esperado": {
+   "dia": 4,
+   "mes": 5,
+   "nombre": "Pedales de Ficticia",
+   "tiempo": null,
+   "segundos": null,
+   "posicion": null,
+   "notas": null,
+   "estado": null,
+   "tipo": "Otros",
+   "distancia": null,
+   "repeticiones": 1
+  }
+ },
+ {
+  "linea": "19/05  BTT Ficticia  271º",
+  "esperado": {
+   "dia": 19,
+   "mes": 5,
+   "nombre": "BTT Ficticia",
+   "tiempo": null,
+   "segundos": null,
+   "posicion": "271º",
+   "notas": null,
+   "estado": null,
+   "tipo": "Ciclismo",
+   "distancia": null,
+   "repeticiones": 1
+  }
+ },
+ {
+  "linea": "26/10  Cto. Esp. SS Parejas  53  8º",
+  "esperado": {
+   "dia": 26,
+   "mes": 10,
+   "nombre": "Cto. Esp. SS Parejas",
+   "tiempo": "53",
+   "segundos": 3180,
+   "posicion": "8º",
+   "notas": null,
+   "estado": null,
+   "tipo": "Triatlón",
+   "distancia": "Supersprint",
+   "repeticiones": 1
+  }
+ },
+ {
+  "linea": "18/02  Cto. Euskadi Du Rel. Ficticia  1h16 (26:12)  1º",
+  "esperado": {
+   "dia": 18,
+   "mes": 2,
+   "nombre": "Cto. Euskadi Du Rel. Ficticia",
+   "tiempo": "1h16",
+   "segundos": 4560,
+   "posicion": "1º",
+   "notas": "(26:12)",
+   "estado": null,
+   "tipo": "Duatlón",
+   "distancia": "Supersprint",
+   "repeticiones": 1
+  }
+ },
+ {
+  "linea": "28/06  Olímpico Ficticia  2h12  DQ",
+  "esperado": {
+   "dia": 28,
+   "mes": 6,
+   "nombre": "Olímpico Ficticia",
+   "tiempo": "2h12",
+   "segundos": 7920,
+   "posicion": "DQ",
+   "notas": null,
+   "estado": "DQ",
+   "tipo": "Triatlón",
+   "distancia": "Olímpico",
+   "repeticiones": 1
+  }
+ },
+ {
+  "linea": "16/01  10k Ficticia  32:15  2º",
+  "esperado": {
+   "dia": 16,
+   "mes": 1,
+   "nombre": "10k Ficticia",
+   "tiempo": "32:15",
+   "segundos": 1935,
+   "posicion": "2º",
+   "notas": null,
+   "estado": null,
+   "tipo": "Carrera a pie",
+   "distancia": null,
+   "repeticiones": 1
+  }
+ },
+ {
+  "linea": "24/08  Supersprint Ficticia  1º",
+  "esperado": {
+   "dia": 24,
+   "mes": 8,
+   "nombre": "Supersprint Ficticia",
+   "tiempo": null,
+   "segundos": null,
+   "posicion": "1º",
+   "notas": null,
+   "estado": null,
+   "tipo": "Triatlón",
+   "distancia": "Supersprint",
+   "repeticiones": 1
+  }
+ },
+ {
+  "linea": "05/10\t5km Ficticia\t17:30\t1º",
+  "esperado": {
+   "dia": 5,
+   "mes": 10,
+   "nombre": "5km Ficticia",
+   "tiempo": "17:30",
+   "segundos": 1050,
+   "posicion": "1º",
+   "notas": null,
+   "estado": null,
+   "tipo": "Carrera a pie",
+   "distancia": null,
+   "repeticiones": 1
+  }
+ },
+ {
+  "linea": "21/04  Duatlón SS Ficticia x2  23:36  3º",
+  "esperado": {
+   "dia": 21,
+   "mes": 4,
+   "nombre": "Duatlón SS Ficticia x2",
+   "tiempo": "23:36",
+   "segundos": 1416,
+   "posicion": "3º",
+   "notas": null,
+   "estado": null,
+   "tipo": "Duatlón",
+   "distancia": "Supersprint",
+   "repeticiones": 2
+  }
+ },
+ {
+  "linea": "18/11  Ironman 70.3 Ficticia  4h04  10º/3/3",
+  "esperado": {
+   "dia": 18,
+   "mes": 11,
+   "nombre": "Ironman 70.3 Ficticia",
+   "tiempo": "4h04",
+   "segundos": 14640,
+   "posicion": "10º/3/3",
+   "notas": null,
+   "estado": null,
+   "tipo": "Triatlón",
+   "distancia": "Half",
+   "repeticiones": 1
+  }
+ },
+ {
+  "linea": "17/05  Triatlón Ficticia  1h18  (1ºB+R)",
+  "esperado": {
+   "dia": 17,
+   "mes": 5,
+   "nombre": "Triatlón Ficticia",
+   "tiempo": "1h18",
+   "segundos": 4680,
+   "posicion": "(1ºB+R)",
+   "notas": null,
+   "estado": null,
+   "tipo": "Triatlón",
+   "distancia": "Sprint",
+   "repeticiones": 1
+  }
+ },
+ {
+  "linea": "27/11  Giber Ficticia Løbet  49:07  2º",
+  "esperado": {
+   "dia": 27,
+   "mes": 11,
+   "nombre": "Giber Ficticia Løbet",
+   "tiempo": "49:07",
+   "segundos": 2947,
+   "posicion": "2º",
+   "notas": null,
+   "estado": null,
+   "tipo": "Carrera a pie",
+   "distancia": null,
+   "repeticiones": 1
+  }
+ },
+ {
+  "linea": "11/09  Triatlón Cross Ficticia  1h13  1º",
+  "esperado": {
+   "dia": 11,
+   "mes": 9,
+   "nombre": "Triatlón Cross Ficticia",
+   "tiempo": "1h13",
+   "segundos": 4380,
+   "posicion": "1º",
+   "notas": null,
+   "estado": null,
+   "tipo": "Triatlón",
+   "distancia": "Sprint",
+   "repeticiones": 1
+  }
+ }
+]

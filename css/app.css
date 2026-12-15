@@ -1,0 +1,576 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f6f3ee;
+  --surface: #fffcf8;
+  --ink: #1b1916;
+  --muted: #3f3a34;
+  --line: #e3ddd4;
+  --accent: #0f4c5c;
+  --accent-ink: #ffffff;
+  --danger: #7a1e1e;
+  --danger-ink: #ffffff;
+  --focus: #0f4c5c;
+  --badge: #e7e1d8;
+  --bar: #fffcf8;
+  --bar-tri: #1f7a8c;
+  --bar-du: #c4741a;
+  --bar-resto: #6e675e;
+  --chip: #ece7df;
+  --chip-ink: #1b1916;
+  --sombra: 0 1px 0 rgba(27, 25, 22, 0.06);
+  --radio: 14px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141311;
+    --surface: #221f1c;
+    --ink: #f6f3ee;
+    --muted: #d5d0c8;
+    --line: #3a342e;
+    --accent: #8fd0c6;
+    --accent-ink: #08211e;
+    --danger: #ffb4ae;
+    --danger-ink: #4a070b;
+    --focus: #b7efe4;
+    --badge: #3a342e;
+    --bar: #1b1916;
+    --bar-tri: #7fd0e0;
+    --bar-du: #f0b56a;
+    --bar-resto: #c4beb4;
+    --chip: #2c2824;
+    --chip-ink: #f6f3ee;
+    --sombra: 0 1px 0 rgba(0, 0, 0, 0.4);
+  }
+}
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  overscroll-behavior: none;
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, a, input, select, textarea, label {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  background: var(--bg);
+}
+
+.topbar {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: calc(env(safe-area-inset-top) + 10px) 16px 10px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+}
+
+.logo { width: 28px; height: 28px; display: block; }
+.marca-linea { stroke: var(--bg); }
+.marca-run { stroke: #e09a3a; fill: none; }
+circle.marca-run { fill: #e09a3a; }
+
+.cuenta {
+  margin: 0;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.95rem;
+}
+
+main {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 12px 16px 20px;
+}
+
+.panel[hidden],
+tr[hidden],
+.campo[hidden] { display: none !important; }
+
+.copiar-oculto {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.titulo-panel {
+  margin: 4px 0 12px;
+  font-size: 1.35rem;
+}
+
+.saltar {
+  position: absolute;
+  left: 8px;
+  top: -40px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 8px 12px;
+  z-index: 5;
+}
+
+.saltar:focus { top: calc(env(safe-area-inset-top) + 8px); }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.buscar {
+  display: flex;
+  gap: 8px;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg);
+  padding-bottom: 8px;
+}
+
+.buscar input { flex: 1; }
+
+button, .btn, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+input, select, textarea {
+  font-size: 16px;
+  min-height: 44px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+textarea {
+  min-height: 160px;
+  resize: vertical;
+  line-height: 1.4;
+}
+
+.btn, button.btn, nav button {
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 10px 14px;
+  text-align: center;
+}
+
+.btn.primario, button.primario {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: transparent;
+  font-weight: 650;
+}
+
+.btn.peligro {
+  background: transparent;
+  color: var(--danger);
+  border-color: var(--danger);
+  width: 100%;
+}
+
+.btn.icono {
+  width: 44px;
+  padding: 0;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.fila-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.fila-botones .btn { flex: 1 1 140px; display: inline-flex; align-items: center; justify-content: center; }
+
+.form .btn.primario, .sheet-cuerpo .btn.primario { width: 100%; margin-top: 8px; }
+
+.campo { margin-bottom: 12px; }
+
+.campo label, .etiqueta label { font-weight: 600; }
+
+.etiqueta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.campo > label { display: block; margin-bottom: 6px; }
+
+.badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--badge);
+  color: var(--ink);
+}
+
+.badge.manual {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.campo[hidden] { display: none !important; }
+
+.tabs {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  padding: 4px 6px calc(env(safe-area-inset-bottom) + 4px);
+  background: var(--bar);
+  border-top: 1px solid var(--line);
+}
+
+.tabs button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 48px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 2px;
+}
+
+.tabs button svg { width: 22px; height: 22px; }
+
+.tabs button[aria-selected="true"] {
+  color: var(--accent);
+}
+
+.tabs button:active, .btn:active, .card-btn:active {
+  transform: translateY(1px);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.vacio {
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px dashed var(--line);
+  border-radius: var(--radio);
+  padding: 18px 16px;
+}
+
+.anio {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 16px 0 8px;
+}
+
+.anio h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+.anio span {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.cols-head { display: none; }
+
+.card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 92px;
+  margin: 0 0 8px;
+}
+
+.card-btn {
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 10px 12px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    "fecha nombre chip"
+    "lugar lugar lugar"
+    "tiempo tiempo pos";
+  gap: 2px 8px;
+  min-height: 44px;
+}
+
+.fecha { grid-area: fecha; font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 650; }
+.nombre { grid-area: nombre; font-weight: 680; }
+.lugar { grid-area: lugar; color: var(--muted); }
+.chip { grid-area: chip; justify-self: end; }
+.tiempo { grid-area: tiempo; font-variant-numeric: tabular-nums; }
+.pos { grid-area: pos; justify-self: end; font-variant-numeric: tabular-nums; }
+.falta { color: var(--muted); }
+
+.chip {
+  display: inline-block;
+  max-width: 11rem;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--chip-ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.chip[data-tipo="Triatlón"] { background: #d3eef6; color: #083544; }
+.chip[data-tipo="Duatlón"] { background: #fde4c4; color: #5c3208; }
+.chip[data-tipo="Acuatlón"] { background: #d7f3e4; color: #0e3d28; }
+.chip[data-tipo="Carrera a pie"] { background: #e4e2f8; color: #2a2158; }
+.chip[data-tipo="Cross"] { background: #f8e0d2; color: #5a2a12; }
+.chip[data-tipo="Ciclismo"] { background: #dceadf; color: #16351f; }
+.chip[data-tipo="Natación"] { background: #d5e6f8; color: #0d3058; }
+.chip[data-tipo="Otros"] { background: #ece7df; color: #2c2926; }
+
+@media (prefers-color-scheme: dark) {
+  .chip[data-tipo="Triatlón"] { background: #0e4a5c; color: #d7f4fb; }
+  .chip[data-tipo="Duatlón"] { background: #5c3a12; color: #ffe3c2; }
+  .chip[data-tipo="Acuatlón"] { background: #0e3d2c; color: #d4f6e6; }
+  .chip[data-tipo="Carrera a pie"] { background: #322e58; color: #e4e0ff; }
+  .chip[data-tipo="Cross"] { background: #5a2e16; color: #ffe0d0; }
+  .chip[data-tipo="Ciclismo"] { background: #1a3a24; color: #d9f5e2; }
+  .chip[data-tipo="Natación"] { background: #16345c; color: #d7e8ff; }
+  .chip[data-tipo="Otros"] { background: #3a342e; color: #f6f3ee; }
+}
+
+@media (min-width: 700px) {
+  .cols-head {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1.2fr) 6.5rem 5.5rem;
+    gap: 8px;
+    padding: 0 12px 6px;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .card-btn {
+    grid-template-columns: 4.5rem minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1.2fr) 6.5rem 5.5rem;
+    grid-template-areas: "fecha nombre lugar chip tiempo pos";
+    align-items: center;
+  }
+  .chip { justify-self: start; max-width: none; }
+  .pos { justify-self: start; }
+}
+
+.hero { margin: 8px 0 4px; }
+.hero-num {
+  font-size: 4rem;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.hero-label { color: var(--muted); font-weight: 650; }
+.hero-sub { margin: 0 0 16px; color: var(--muted); }
+
+.tabla-wrap { overflow-x: auto; margin: 8px 0 18px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border-radius: 12px;
+}
+th, td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+th { color: var(--muted); font-size: 0.85rem; font-weight: 700; }
+tr.total td { font-weight: 750; }
+.year-btn {
+  min-height: 44px;
+  min-width: 44px;
+  background: transparent;
+  border: 0;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 750;
+  padding: 0;
+  text-align: left;
+}
+.detalle td { color: var(--muted); font-size: 0.95rem; }
+
+.chart-scroll { overflow-x: auto; overscroll-behavior: contain; margin: 8px 0; }
+.chart-scroll svg { width: 100%; min-width: var(--chart-min, 100%); height: auto; display: block; }
+.seg-tri { fill: var(--bar-tri); }
+.seg-du { fill: var(--bar-du); }
+.seg-resto { fill: var(--bar-resto); }
+.bar-val, .bar-year { fill: var(--ink); font-size: 11px; font-family: inherit; }
+.leyenda { display: flex; flex-wrap: wrap; gap: 12px; padding: 0; margin: 8px 0 0; list-style: none; }
+.leyenda li { display: flex; align-items: center; gap: 6px; color: var(--ink); }
+.leyenda i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+.leyenda .seg-tri { background: var(--bar-tri); }
+.leyenda .seg-du { background: var(--bar-du); }
+.leyenda .seg-resto { background: var(--bar-resto); }
+.nota-cuenta { color: var(--muted); font-size: 0.92rem; }
+
+.bloque {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radio);
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.bloque h3 { margin: 0 0 8px; }
+.ayuda, .aviso-copia { color: var(--muted); margin: 0 0 10px; }
+.aviso-copia { color: var(--ink); font-weight: 650; }
+.ayuda-inline { color: var(--muted); font-weight: 450; }
+
+.modos { border: 0; margin: 8px 0 0; padding: 0; }
+.modos legend { font-weight: 700; margin-bottom: 6px; }
+.radio {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 600;
+}
+.radio input { width: 22px; height: 22px; min-height: 22px; }
+
+.preview {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+.preview h3 { margin: 12px 0 6px; font-size: 1rem; }
+.preview ul { margin: 6px 0; padding-left: 1.1rem; }
+.ok { color: var(--accent); }
+.mal { color: var(--danger); }
+.aviso-linea { font-size: 0.92rem; }
+
+#toast[hidden] { display: none !important; }
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom) + 76px);
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--bg);
+  padding: 12px 16px;
+  border-radius: 999px;
+  z-index: 6;
+  max-width: min(90vw, 420px);
+  text-align: center;
+}
+
+dialog {
+  border: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  width: min(560px, 100vw);
+  max-height: 100dvh;
+  margin: auto;
+  border-radius: 16px;
+}
+
+dialog::backdrop { background: rgba(20, 19, 17, 0.55); }
+
+#sheet {
+  padding: 0 0 16px;
+}
+
+.sheet-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: calc(env(safe-area-inset-top) + 8px) 12px 8px 16px;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+}
+
+.sheet-bar h2 { margin: 0; }
+
+#sheet-cuerpo { padding: 0 16px calc(env(safe-area-inset-bottom) + 12px); }
+
+#confirm {
+  padding: 18px 16px calc(env(safe-area-inset-bottom) + 16px);
+  border-radius: 16px;
+}
+
+#confirm p { margin-top: 0; }
+
+@media (max-width: 699px) {
+  #sheet {
+    width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    border-radius: 0;
+  }
+}
+
+.btn-borrar { margin-top: 16px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:active, .card-btn:active, .tabs button:active { transform: none; }
+}
