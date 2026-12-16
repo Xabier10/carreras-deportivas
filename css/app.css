@@ -362,7 +362,39 @@ textarea {
 
 .fecha { grid-area: fecha; font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 650; }
 .nombre { grid-area: nombre; font-weight: 680; min-width: 0; }
-.lugar { grid-area: lugar; color: var(--muted); }
+.lugar {
+  grid-area: lugar;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.lugar-txt { min-width: 0; overflow-wrap: anywhere; }
+
+/* Flags: emoji for countries, inline SVG for the ikurriña. Same box for both. */
+.bandera {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.35em;
+  height: 1em;
+  font-size: 1.05em;
+  line-height: 1;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+.bandera .ikurrina {
+  display: block;
+  width: 1.3em;
+  height: auto;
+  border-radius: 2px;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.25);
+}
+.bandera-form:empty { display: none; }
+.bandera-form { display: inline-flex; }
+.pais-celda { display: inline-flex; align-items: center; gap: 8px; }
+
 .chip { grid-area: chip; justify-self: end; align-self: flex-start; }
 .tiempo { grid-area: tiempo; font-variant-numeric: tabular-nums; }
 .pos { grid-area: pos; justify-self: end; font-variant-numeric: tabular-nums; }

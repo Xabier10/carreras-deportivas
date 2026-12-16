@@ -127,10 +127,10 @@ export async function guardarAprendido(fila) {
   await hecho;
 }
 
-export async function guardarLugar(nombre) {
+export async function guardarLugar(nombre, pais = '') {
   const base = await abrir();
   const tx = base.transaction('lugares', 'readwrite');
-  const idP = pedido(tx.objectStore('lugares').put({ nombre }));
+  const idP = pedido(tx.objectStore('lugares').put(pais ? { nombre, pais } : { nombre }));
   const hecho = transaccion(tx);
   await idP;
   await hecho;

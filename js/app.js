@@ -1,6 +1,7 @@
 import { GAZETTEER, TIPOS, DISTANCIAS_DU, DISTANCIAS_TRI, clasificar, distanciaDe, fold, indiceGazetteer, lugarConocido, sugerir } from './categories.js';
 import { borrarCarrera, guardarAprendido, guardarCarrera, guardarLugar, insertarCarreras, leerTodo, mezclarCopia, sustituirCarreras, vaciarTodo, volcarCopia } from './db.js';
 import { generarNotas } from './notes-format.js';
+import { PAISES, banderaHtml, claveLugar, emojiBandera, listaPaises, nombrePais, paisDe } from './paises.js';
 import { parseNotas } from './parser.js';
 import { barrasAnio, contar, fusionarListas, porAnio, tupla } from './summary.js';
 import { escapeHtml, estadoDe, formatoDiaMes, hoyISO, normalizarPosicion, parseTiempo } from './util.js';
@@ -9,6 +10,7 @@ const state = {
   carreras: [],
   aprendido: new Map(),
   lugares: [],
+  paisLugar: new Map(),
   filtro: '',
   preview: null,
   copia: null,
@@ -66,10 +68,16 @@ function previaDe(nombreKey, exceptoId) {
   return cands[0] || null;
 }
 
+/** Manual country first, then the place (user places, then the built-in list). */
+function paisCarrera(c) {
+  if (c.pais && PAISES[c.pais]) return c.pais;
+  return paisDe(c.ubicacion, state.paisLugar);
+}
+
 function coincide(c, q) {
   if (!q) return true;
   const f = fold(q);
-  const blob = fold([c.nombre, c.ubicacion, c.tipo, String(c.anio)].filter(Boolean).join(' '));
+  const blob = fold([c.nombre, c.ubicacion, nombrePais(paisCarrera(c)), c.tipo, c.distancia, String(c.anio)].filter(Boolean).join(' '));
   return blob.includes(f);
 }
 
@@ -108,7 +116,10 @@ function pintarLista() {
     const cards = g.items.map((c) => {
       const tiempo = c.tiempo ? escapeHtml(c.tiempo) : '<span class="falta">—</span>';
       const pos = c.posicion ? escapeHtml(c.posicion) : '<span class="falta">—</span>';
-      const lugar = c.ubicacion ? escapeHtml(c.ubicacion) : '<span class="falta">Sin ubicación</span>';
+      const bandera = banderaHtml(paisCarrera(c));
+      const lugar = c.ubicacion
+        ? `${bandera}<span class="lugar-txt">${escapeHtml(c.ubicacion)}</span>`
+        : `${bandera}<span class="falta">Sin ubicación</span>`;
       return `<article class="card"><button type="button" class="card-btn" data-id="${c.id}">
         <span class="fecha">${escapeHtml(formatoDiaMes(c.fecha))}</span>
         <span class="nombre">${escapeHtml(c.nombre)}</span>
@@ -150,6 +161,20 @@ function crearFormulario(form) {
 
   const tipoSel = q('tipo');
   tipoSel.innerHTML = TIPOS.map((t) => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+  const paisSel = q('pais');
+  paisSel.innerHTML = '<option value="">Automático</option>' + listaPaises().map((c) => {
+    const e = emojiBandera(c);
+    return `<option value="${c}">${c === 'EH' ? '' : `${e} `}${escapeHtml(PAISES[c])}</option>`;
+  }).join('');
+
+  /** Shows the flag next to the label and the detected country in the "Automático" option. */
+  function pintarPais() {
+    const elegido = paisSel.value;
+    const auto = paisDe(q('ubicacion').value, state.paisLugar);
+    paisSel.options[0].textContent = auto ? `Automático · ${PAISES[auto]}` : 'Automático';
+    const el = form.querySelector('[data-bandera]');
+    if (el) el.innerHTML = banderaHtml(elegido || auto);
+  }
 
   function pintarBadges() {
     for (const k of ['tipo', 'distancia', 'ubicacion']) {
@@ -192,6 +217,7 @@ function crearFormulario(form) {
     }
     if (!manual.ubicacion) q('ubicacion').value = s.ubicacion || '';
     pintarBadges();
+    pintarPais();
   }
 
   const alCambiarNombre = () => {
@@ -221,7 +247,9 @@ function crearFormulario(form) {
   q('ubicacion').addEventListener('input', () => {
     manual.ubicacion = true;
     pintarBadges();
+    pintarPais();
   });
+  paisSel.addEventListener('change', pintarPais);
 
   function rellenar(c) {
     editId = c?.id ?? null;
@@ -231,6 +259,7 @@ function crearFormulario(form) {
     q('fecha').value = c?.fecha || hoyISO();
     q('nombre').value = c?.nombre || '';
     q('ubicacion').value = c?.ubicacion || '';
+    paisSel.value = c?.pais && PAISES[c.pais] ? c.pais : '';
     q('tipo').value = c?.tipo || 'Otros';
     mostrarDistancia();
     if (c?.distancia) q('distancia').value = c.distancia;
@@ -238,6 +267,7 @@ function crearFormulario(form) {
     q('posicion').value = c?.posicion || '';
     q('notas').value = c?.notas || '';
     pintarBadges();
+    pintarPais();
   }
 
   function limpiar() {
@@ -249,6 +279,7 @@ function crearFormulario(form) {
     manual.ubicacion = false;
     pintarBadges();
     mostrarDistancia();
+    pintarPais();
   }
 
   function leer() {
@@ -258,6 +289,7 @@ function crearFormulario(form) {
     const notas = q('notas').value.trim();
     const ubicacion = q('ubicacion').value.replace(/\s+/g, ' ').trim();
     const tipo = q('tipo').value;
+    const pais = PAISES[paisSel.value] ? paisSel.value : '';
     const esTD = tipo === 'Triatlón' || tipo === 'Duatlón';
     const distancia = esTD ? q('distancia').value || null : null;
     const p = parseTiempo(tiempo);
@@ -277,6 +309,7 @@ function crearFormulario(form) {
         nombre,
         nombreKey: fold(nombre),
         ubicacion,
+        pais,
         tipo,
         distancia,
         repeticiones: base.repeticiones,
@@ -297,7 +330,7 @@ function crearFormulario(form) {
   mostrarDistancia();
   pintarBadges();
 
-  const api = { form, rellenar, limpiar, leer, get editId() { return editId; } };
+  const api = { form, rellenar, limpiar, leer, pintarPais, get editId() { return editId; } };
   return api;
 }
 
@@ -330,9 +363,11 @@ async function guardarFormulario(api) {
       await guardarAprendido(ap);
       state.aprendido.set(ap.nombreKey, ap);
     }
-    if (rec.ubicacion && rec.ubicacion.length <= 80 && !lugarConocido(rec.ubicacion) && !state.lugares.some((l) => fold(l) === fold(rec.ubicacion))) {
-      await guardarLugar(rec.ubicacion);
-      state.lugares.push(rec.ubicacion);
+    const nuevoLugar = rec.ubicacion && rec.ubicacion.length <= 80 && !lugarConocido(rec.ubicacion) && !state.lugares.some((l) => fold(l) === fold(rec.ubicacion));
+    // A country picked by hand for a place is remembered for that place.
+    const paisNuevo = rec.ubicacion && rec.pais && state.paisLugar.get(claveLugar(rec.ubicacion)) !== rec.pais && paisDe(rec.ubicacion) !== rec.pais;
+    if (nuevoLugar || (paisNuevo && rec.ubicacion.length <= 80)) {
+      await guardarLugar(rec.ubicacion, rec.pais || state.paisLugar.get(claveLugar(rec.ubicacion)) || '');
     }
     await recargar();
     toast('Guardada');
@@ -413,6 +448,17 @@ function pintarResumen() {
       <td>${y.R}</td><td>${y.T}</td><td>${y.D}</td>
     </tr>
     <tr class="detalle" data-detalle="${y.anio}" hidden><td colspan="4">${escapeHtml(tupla(y.tri, y.du))}</td></tr>`).join('');
+  const paises = new Map();
+  let sinPais = 0;
+  for (const c of state.carreras) {
+    const code = paisCarrera(c);
+    if (code) paises.set(code, (paises.get(code) || 0) + 1);
+    else sinPais += 1;
+  }
+  const filasPais = [...paises.entries()]
+    .sort((a, b) => b[1] - a[1] || PAISES[a[0]].localeCompare(PAISES[b[0]], 'es'))
+    .map(([code, n]) => `<tr><th scope="row"><span class="pais-celda">${banderaHtml(code)}${escapeHtml(PAISES[code])}</span></th><td>${n}</td></tr>`)
+    .join('') + (sinPais ? `<tr><th scope="row" class="falta">Sin país</th><td>${sinPais}</td></tr>` : '');
   const filasTipo = TIPOS.filter((t) => g.porTipo[t]).map((t) => `<tr><th scope="row">${escapeHtml(t)}</th><td>${g.porTipo[t]}</td></tr>`).join('');
   root.innerHTML = `
     <p class="hero"><span class="hero-num">${g.R}</span><br><span class="hero-label">pruebas</span></p>
@@ -435,6 +481,12 @@ function pintarResumen() {
     <div class="tabla-wrap"><table>
       <thead><tr><th>Tipo</th><th>Pruebas</th></tr></thead>
       <tbody>${filasTipo || '<tr><td colspan="2">Sin datos</td></tr>'}</tbody>
+    </table></div>
+    <h3>Por país</h3>
+    <p class="nota-cuenta">${paises.size === 1 ? '1 país' : `${paises.size} países`}. Las pruebas en Euskal Herria llevan la ikurriña.</p>
+    <div class="tabla-wrap"><table>
+      <thead><tr><th>País</th><th>Pruebas</th></tr></thead>
+      <tbody>${filasPais || '<tr><td colspan="2">Sin datos</td></tr>'}</tbody>
     </table></div>`;
 }
 
@@ -482,6 +534,7 @@ function clasificarImportadas(parsed) {
         nombre: c.nombre,
         nombreKey: s.nombreKey,
         ubicacion: s.ubicacion || '',
+        pais: '',
         tipo: s.tipo,
         distancia: s.distancia,
         repeticiones: s.repeticiones,
@@ -686,6 +739,8 @@ async function recargar() {
   state.carreras = data.carreras;
   state.aprendido = new Map(data.aprendido.map((a) => [a.nombreKey, a]));
   state.lugares = data.lugares.map((l) => l.nombre);
+  state.paisLugar = new Map(data.lugares.filter((l) => l.pais && PAISES[l.pais]).map((l) => [claveLugar(l.nombre), l.pais]));
+  formAnadir?.pintarPais();
   pintarCuenta();
   actualizarDatalist();
   if (!$('#panel-lista').hidden) pintarLista();
