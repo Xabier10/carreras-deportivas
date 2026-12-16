@@ -1,5 +1,5 @@
 /* Offline shell. Bump VERSION whenever a precached file changes. */
-const VERSION = 'carreras-v2';
+const VERSION = 'carreras-v3';
 
 const PRECACHE = [
   './',
@@ -13,6 +13,7 @@ const PRECACHE = [
   './js/notes-format.js',
   './js/summary.js',
   './js/util.js',
+  './js/paises.js',
   './icons/icon-180.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',

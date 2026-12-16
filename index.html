@@ -36,7 +36,7 @@
     <section id="panel-lista" class="panel" role="tabpanel" aria-labelledby="tab-lista">
       <div class="buscar">
         <label class="sr-only" for="q">Buscar</label>
-        <input id="q" type="search" placeholder="Nombre, lugar, tipo o año" autocomplete="off" enterkeyhint="search">
+        <input id="q" type="search" placeholder="Nombre, lugar, país, tipo o año" autocomplete="off" enterkeyhint="search">
         <button type="button" id="limpiar-q" class="btn icono" hidden aria-label="Borrar búsqueda">×</button>
       </div>
       <div id="lista"></div>
@@ -59,6 +59,13 @@
             <span class="badge" data-badge="ubicacion">Auto</span>
           </div>
           <input id="a-ubicacion" data-f="ubicacion" type="text" maxlength="80" autocomplete="off">
+        </div>
+        <div class="campo">
+          <div class="etiqueta">
+            <label for="a-pais">País</label>
+            <span class="bandera-form" data-bandera aria-hidden="true"></span>
+          </div>
+          <select id="a-pais" data-f="pais"></select>
         </div>
         <div class="campo">
           <div class="etiqueta">
@@ -141,7 +148,7 @@
 
       <section class="bloque">
         <h3>Este dispositivo</h3>
-        <p>Versión: <span id="version">carreras-v2</span></p>
+        <p>Versión: <span id="version">carreras-v3</span></p>
         <p class="ayuda" id="persistencia">Se pedirá almacenamiento persistente para que el sistema no borre los datos.</p>
         <button type="button" class="btn peligro" id="borrar-todo">Borrar todos los datos</button>
       </section>

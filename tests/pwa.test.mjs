@@ -69,7 +69,8 @@ test('manifest, iconos, html y service worker', () => {
   const css = read('css/app.css');
   assert.match(css, /prefers-color-scheme:\s*dark/);
   assert.match(css, /safe-area-inset/);
-  assert.equal(version[1], 'carreras-v2');
+  assert.equal(version[1], 'carreras-v3');
+  assert.match(read('index.html'), /id="version">carreras-v3</);
 });
 
 test('el scroll de las pestañas vuelve arriba y la etiqueta de tipo no se estira', () => {
@@ -86,7 +87,7 @@ test('la app no carga URLs http(s)', () => {
   const files = [
     'index.html', 'manifest.json', 'sw.js', 'css/app.css',
     'js/app.js', 'js/db.js', 'js/parser.js', 'js/categories.js',
-    'js/notes-format.js', 'js/summary.js', 'js/util.js', 'package.json',
+    'js/notes-format.js', 'js/summary.js', 'js/util.js', 'js/paises.js', 'package.json',
   ];
   for (const rel of files) {
     const ext = rel.slice(rel.lastIndexOf('.'));

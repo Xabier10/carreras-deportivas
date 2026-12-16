@@ -8,6 +8,10 @@ Lista personal de carreras deportivas para el iPhone. Se instala como aplicació
 2. Pulsa Compartir y elige **Añadir a pantalla de inicio**.
 3. Ábrela desde el icono. Queda a pantalla completa y, tras la primera carga, funciona sin red.
 
+## Países y banderas
+
+Cada carrera muestra la bandera del país junto a la ubicación. Las pruebas en Euskal Herria (Hegoalde e Iparralde) llevan la ikurriña. El país se deduce del lugar; si no se reconoce, en el formulario puedes elegirlo en **País** y la app lo recuerda para ese lugar. El buscador también encuentra carreras por país, y **Resumen** incluye el recuento **Por país**.
+
 ## Importar y exportar
 
 En **Datos**, pega el texto de Notas (o elige un archivo `.txt`) y pulsa **Analizar**. La vista previa muestra las carreras por año, las líneas ignoradas y una comprobación con el resumen que ya traiga el texto. Luego puedes **fusionar** (no repite una carrera con la misma fecha y el mismo nombre) o **reemplazar todo**.

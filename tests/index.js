@@ -7,3 +7,4 @@ import './fusion.test.mjs';
 import './tiempo.test.mjs';
 import './pwa.test.mjs';
 import './privacidad.test.mjs';
+import './paises.test.mjs';
