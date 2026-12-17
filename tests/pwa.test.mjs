@@ -71,8 +71,8 @@ test('manifest, iconos, html y service worker', () => {
   const css = read('css/app.css');
   assert.match(css, /prefers-color-scheme:\s*dark/);
   assert.match(css, /safe-area-inset/);
-  assert.equal(version[1], 'carreras-v4');
-  assert.match(read('index.html'), /id="version">carreras-v4</);
+  assert.equal(version[1], 'carreras-v5');
+  assert.match(read('index.html'), /id="version">carreras-v5</);
 });
 
 test('el scroll de las pestañas vuelve arriba y la etiqueta de tipo no se estira', () => {
