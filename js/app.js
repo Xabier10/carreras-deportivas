@@ -776,11 +776,47 @@ function prepararSheet() {
   formEditar = crearFormulario(clone);
 }
 
+let registro = null;
+
+/**
+ * Registers the service worker and keeps the app up to date: it checks for a new
+ * version on start and whenever the app comes back to the foreground, and reloads
+ * once when the new version takes over.
+ */
 function registrarSW() {
   if (!('serviceWorker' in navigator)) return;
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  const habiaControlador = Boolean(navigator.serviceWorker.controller);
+  let recargado = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!habiaControlador || recargado) return;
+    recargado = true;
+    window.location.reload();
   });
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+      .then((reg) => {
+        registro = reg;
+        reg.update().catch(() => {});
+      })
+      .catch(() => {});
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') registro?.update().catch(() => {});
+  });
+}
+
+async function buscarActualizacion() {
+  if (!registro) {
+    toast('No se puede comprobar ahora');
+    return;
+  }
+  try {
+    await registro.update();
+    if (registro.installing || registro.waiting) toast('Actualizando…');
+    else toast('Ya tienes la última versión');
+  } catch {
+    toast('Sin conexión');
+  }
 }
 
 async function pedirPersistencia() {
@@ -871,6 +907,7 @@ function enganchar() {
     reader.onload = () => { $('#pegado').value = String(reader.result || ''); $('#pegado').dispatchEvent(new Event('input')); };
     reader.readAsText(file, 'UTF-8');
   });
+  $('#actualizar').addEventListener('click', buscarActualizacion);
   $('#copiar').addEventListener('click', copiarNotas);
   $('#compartir').addEventListener('click', compartirNotas);
   $('#descargar').addEventListener('click', () => {
