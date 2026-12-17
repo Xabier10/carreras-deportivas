@@ -798,7 +798,18 @@ async function pedirPersistencia() {
   }
 }
 
+/** iOS Safari ignores user-scalable=no: block pinch here (double-tap is off via touch-action). */
+function bloquearZoom() {
+  for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) {
+    document.addEventListener(ev, (e) => e.preventDefault(), { passive: false });
+  }
+  document.addEventListener('touchmove', (e) => {
+    if (e.touches.length > 1 || (typeof e.scale === 'number' && e.scale !== 1)) e.preventDefault();
+  }, { passive: false });
+}
+
 function enganchar() {
+  bloquearZoom();
   document.querySelectorAll('.tabs button').forEach((btn) => {
     btn.addEventListener('click', () => mostrar(btn.dataset.tab));
   });
