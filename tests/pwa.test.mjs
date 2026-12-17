@@ -38,6 +38,8 @@ test('manifest, iconos, html y service worker', () => {
 
   const html = read('index.html');
   assert.match(html, /viewport-fit=cover/);
+  assert.match(html, /maximum-scale=1/);
+  assert.match(html, /user-scalable=no/);
   assert.match(html, /apple-mobile-web-app-capable/);
   assert.match(html, /apple-touch-icon/);
   assert.match(html, /rel="manifest"/);
@@ -69,8 +71,8 @@ test('manifest, iconos, html y service worker', () => {
   const css = read('css/app.css');
   assert.match(css, /prefers-color-scheme:\s*dark/);
   assert.match(css, /safe-area-inset/);
-  assert.equal(version[1], 'carreras-v3');
-  assert.match(read('index.html'), /id="version">carreras-v3</);
+  assert.equal(version[1], 'carreras-v4');
+  assert.match(read('index.html'), /id="version">carreras-v4</);
 });
 
 test('el scroll de las pestañas vuelve arriba y la etiqueta de tipo no se estira', () => {

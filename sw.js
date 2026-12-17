@@ -1,5 +1,5 @@
 /* Offline shell. Bump VERSION whenever a precached file changes. */
-const VERSION = 'carreras-v3';
+const VERSION = 'carreras-v4';
 
 const PRECACHE = [
   './',
