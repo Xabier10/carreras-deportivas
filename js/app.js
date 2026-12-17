@@ -808,8 +808,34 @@ function bloquearZoom() {
   }, { passive: false });
 }
 
+/**
+ * iOS Home-Screen apps with a translucent status bar can get a viewport shorter than the
+ * screen by the status-bar height, leaving a gap under the tab bar. In standalone mode the
+ * app always covers the whole screen, so use the screen height when the gap is that small.
+ */
+function ajustarAltura() {
+  const app = document.querySelector('.app');
+  if (!app) return;
+  const standalone = window.matchMedia?.('(display-mode: standalone)').matches || navigator.standalone === true;
+  const vertical = window.matchMedia?.('(orientation: portrait)').matches ?? window.innerHeight >= window.innerWidth;
+  const lados = [window.screen?.width || 0, window.screen?.height || 0];
+  const pantalla = vertical ? Math.max(...lados) : Math.min(...lados);
+  const hueco = pantalla - window.innerHeight;
+  if (standalone && hueco > 0 && hueco <= 100) {
+    app.style.setProperty('--app-h', `${pantalla}px`);
+    app.classList.add('alto-pantalla');
+  } else {
+    app.classList.remove('alto-pantalla');
+    app.style.removeProperty('--app-h');
+  }
+}
+
 function enganchar() {
   bloquearZoom();
+  ajustarAltura();
+  window.addEventListener('resize', ajustarAltura);
+  window.addEventListener('orientationchange', () => setTimeout(ajustarAltura, 300));
+  window.visualViewport?.addEventListener('resize', ajustarAltura);
   document.querySelectorAll('.tabs button').forEach((btn) => {
     btn.addEventListener('click', () => mostrar(btn.dataset.tab));
   });
