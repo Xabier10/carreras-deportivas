@@ -87,13 +87,6 @@ button, a, input, select, textarea, label {
   background: var(--bg);
 }
 
-/* Home-Screen app on iOS: the viewport can be shorter than the screen by the
-   status-bar height (black-translucent). app.js then sets --app-h to the screen height. */
-.app.alto-pantalla {
-  bottom: auto;
-  height: var(--app-h);
-}
-
 .topbar {
   flex: none;
   display: flex;

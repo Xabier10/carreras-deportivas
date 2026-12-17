@@ -71,8 +71,8 @@ test('manifest, iconos, html y service worker', () => {
   const css = read('css/app.css');
   assert.match(css, /prefers-color-scheme:\s*dark/);
   assert.match(css, /safe-area-inset/);
-  assert.equal(version[1], 'carreras-v6');
-  assert.match(read('index.html'), /id="version">carreras-v6</);
+  assert.equal(version[1], 'carreras-v7');
+  assert.match(read('index.html'), /id="version">carreras-v7</);
   assert.match(sw, /cache: 'reload'/);
 });
 
