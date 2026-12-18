@@ -459,13 +459,28 @@ function pintarResumen() {
     .sort((a, b) => b[1] - a[1] || PAISES[a[0]].localeCompare(PAISES[b[0]], 'es'))
     .map(([code, n]) => `<tr><th scope="row"><span class="pais-celda">${banderaHtml(code)}${escapeHtml(PAISES[code])}</span></th><td>${n}</td></tr>`)
     .join('') + (sinPais ? `<tr><th scope="row" class="falta">Sin país</th><td>${sinPais}</td></tr>` : '');
-  const filasTipo = TIPOS.filter((t) => g.porTipo[t]).map((t) => `<tr><th scope="row">${escapeHtml(t)}</th><td>${g.porTipo[t]}</td></tr>`).join('');
+  // Tri/du with x2/x3 count several times in the distance table (as in Notes), once per type.
+  const contadas = { 'Triatlón': g.T, 'Duatlón': g.D };
+  const filasTipo = TIPOS.filter((t) => g.porTipo[t]).map((t) => {
+    const extra = contadas[t] != null && contadas[t] !== g.porTipo[t]
+      ? ` <span class="ayuda-inline">(${contadas[t]} contando x2/x3)</span>` : '';
+    return `<tr><th scope="row">${escapeHtml(t)}</th><td>${g.porTipo[t]}${extra}</td></tr>`;
+  }).join('');
+  const multiples = state.carreras
+    .filter((c) => (c.tipo === 'Triatlón' || c.tipo === 'Duatlón') && (c.repeticiones || 1) > 1)
+    .sort((a, b) => (a.fecha < b.fecha ? 1 : a.fecha > b.fecha ? -1 : 0));
+  const sinDistancia = state.carreras.filter((c) => (c.tipo === 'Triatlón' && !DISTANCIAS_TRI.includes(c.distancia))
+    || (c.tipo === 'Duatlón' && !DISTANCIAS_DU.includes(c.distancia))).length;
+  const notaDist = multiples.length || sinDistancia ? `<div class="nota-cuenta">
+      <p>Aquí cada prueba con x2 o x3 en el nombre cuenta dos o tres veces, como en el resumen de Notas. Por eso el total es ${g.T} - ${g.D}, y en «Por tipo» hay ${g.porTipo['Triatlón'] || 0} triatlones y ${g.porTipo['Duatlón'] || 0} duatlones.${sinDistancia ? ` ${sinDistancia === 1 ? 'Hay 1 prueba' : `Hay ${sinDistancia} pruebas`} de triatlón o duatlón sin distancia que no ${sinDistancia === 1 ? 'aparece' : 'aparecen'} en la tabla.` : ''}</p>
+      ${multiples.length ? `<details><summary>Ver ${multiples.length === 1 ? 'la prueba' : `las ${multiples.length} pruebas`} con x2/x3</summary><ul class="lista-multiples">${multiples.map((c) => `<li>${escapeHtml(c.fecha.split('-').reverse().join('/'))} · ${escapeHtml(c.nombre)} · ${escapeHtml(c.tipo)} ×${c.repeticiones}</li>`).join('')}</ul></details>` : ''}
+    </div>` : '';
   root.innerHTML = `
     <p class="hero"><span class="hero-num">${g.R}</span><br><span class="hero-label">pruebas</span></p>
     <p class="hero-sub">Triatlones ${g.T} · Duatlones ${g.D}</p>
     <h3>Por año</h3>
     ${svgBarras(barrasAnio(state.carreras))}
-    <p class="nota-cuenta">La cifra sobre cada barra es el número de pruebas. Triatlón y duatlón con x2 o x3 cuentan varias veces en las tablas, como en Notas.</p>
+    <p class="nota-cuenta">La cifra sobre cada barra es el número de pruebas. En la tabla, triatlones y duatlones con x2 o x3 cuentan varias veces, como en Notas.</p>
     <div class="tabla-wrap"><table>
       <thead><tr><th>Año</th><th>Pruebas</th><th>Triatlones</th><th>Duatlones</th></tr></thead>
       <tbody>${filasAnio || '<tr><td colspan="4">Sin datos</td></tr>'}</tbody>
@@ -477,6 +492,7 @@ function pintarResumen() {
         <tr class="total"><th scope="row">Total</th><td>${g.T}</td><td>${g.D}</td></tr>
       </tbody>
     </table></div>
+    ${notaDist}
     <h3>Por tipo</h3>
     <div class="tabla-wrap"><table>
       <thead><tr><th>Tipo</th><th>Pruebas</th></tr></thead>
